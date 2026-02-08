@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jaina Jain - Chartered Accountant Resume</title>
+  <meta name="description" content="Chartered Accountant with expertise in financial reporting, regulatory compliance, RBI reporting, and Indian Accounting Standards (IndAS)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #1a2a3a;
+      --color-primary-light: #2C3E50;
+      --color-accent: #2980b9;
+      --color-accent-light: #3498db;
+      --color-text: #2d3748;
+      --color-text-muted: #5a6578;
+      --color-bg: #fff;
+      --color-bg-subtle: #f7fafc;
+      --color-bg-card: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(26, 42, 58, 0.06);
+      --shadow-md: 0 8px 24px rgba(26, 42, 58, 0.1);
+      --shadow-lg: 0 12px 40px rgba(26, 42, 58, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--color-text);
+      background: var(--color-bg);
+      margin: 0;
+      padding: 0;
+      padding-top: 72px;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+      z-index: 1001;
+      transition: width 0.1s ease;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* Fixed navigation */
+    .nav-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      padding: 0 1.5rem;
+      background: rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26, 42, 58, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      transition: box-shadow var(--transition);
+    }
+
+    .nav-header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--color-primary-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(41, 128, 185, 0.08);
+      color: var(--color-accent);
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: #fff !important;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 14px rgba(26, 42, 58, 0.25);
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26, 42, 58, 0.35);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .btn-download svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Mobile menu button */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      padding: 12px;
+      min-width: 48px;
+      min-height: 48px;
+      cursor: pointer;
+      color: var(--color-primary);
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-toggle:hover {
+      background: var(--color-bg-subtle);
+    }
+
+    .nav-toggle svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      background: linear-gradient(160deg, #f0f4f8 0%, #e2e8f0 50%, #f7fafc 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: radial-gradient(circle at 20% 30%, rgba(41, 128, 185, 0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(44, 62, 80, 0.04) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin: 0 0 0.35rem 0;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      margin: 0 0 1rem 0;
+    }
+
+    .hero .tagline {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      margin: 0 0 1.5rem 0;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero .contact {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .hero .contact a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      padding: 0.35rem 0;
+      transition: color var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero .contact a:hover {
+      color: var(--color-accent);
+    }
+
+    .hero .contact .sep {
+      color: rgba(90, 101, 120, 0.4);
+      font-weight: 300;
+    }
+
+    /* Main content */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      text-align: justify;
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+    }
+
+    .section {
+      margin-bottom: 3.5rem;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.05rem;
+      margin: 0 0 1.5rem 0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-primary);
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 1.4em;
+      background: linear-gradient(180deg, var(--color-accent), var(--color-accent-light));
+      border-radius: 2px;
+    }
+
+    .section-title {
+      text-align: left;
+    }
+
+    /* Summary card */
+    .summary-card {
+      padding: 1.75rem;
+      background: var(--color-bg-card);
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--color-accent);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition);
+    }
+
+    .summary-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* Timeline / Experience */
+    .timeline {
+      position: relative;
+      padding-left: 1.75rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent-light) 50%, rgba(52, 152, 219, 0.3) 100%);
+      border-radius: 2px;
+    }
+
+    .job {
+      position: relative;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: var(--color-bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(26, 42, 58, 0.06);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+    }
+
+    .job::before {
+      content: '';
+      position: absolute;
+      left: -1.875rem;
+      top: 1.75rem;
+      width: 14px;
+      height: 14px;
+      background: var(--color-bg);
+      border: 3px solid var(--color-accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--color-bg);
+    }
+
+    .job:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+      border-color: rgba(41, 128, 185, 0.15);
+    }
+
+    .job h3 {
+      font-size: 1.02rem;
+      margin: 0 0 0.4em 0;
+      font-weight: 600;
+      color: var(--color-primary);
+      line-height: 1.35;
+    }
+
+    .job .date {
+      margin: 0 0 0.5em 0;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+
+    .job p:not(.date) {
+      margin: 0 0 0.85em 0;
+      font-size: 0.95rem;
+    }
+
+    .job ul {
+      margin: 0.6em 0 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .job li {
+      margin-bottom: 0.4em;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* Education */
+    .education-item {
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      background: var(--color-bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(26, 42, 58, 0.06);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+    }
+
+    .education-item:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateX(4px);
+      border-color: rgba(41, 128, 185, 0.12);
+    }
+
+    .education-item h3 {
+      font-size: 1rem;
+      margin: 0 0 0.25em 0;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .education-item .date {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Certifications */
+    .cert-content {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, rgba(41, 128, 185, 0.06) 0%, rgba(52, 152, 219, 0.04) 100%);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(41, 128, 185, 0.12);
+    }
+
+    .cert-content p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.65rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .skills-grid li {
+      padding: 0.65rem 1rem;
+      background: var(--color-bg-card);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      border: 1px solid rgba(26, 42, 58, 0.06);
+      box-shadow: var(--shadow-sm);
+      transition: background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .skills-grid li:hover {
+      background: linear-gradient(135deg, rgba(41, 128, 185, 0.08) 0%, rgba(52, 152, 219, 0.06) 100%);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      body {
+        padding-top: 56px;
+        padding-top: calc(56px + env(safe-area-inset-top));
+      }
+
+      .nav-header {
+        height: 56px;
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+      }
+
+      .nav-links {
+        position: fixed;
+        top: calc(56px + env(safe-area-inset-top));
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        padding: 1rem;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        gap: 0.25rem;
+        border-bottom: 1px solid rgba(26, 42, 80, 0.1);
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform var(--transition), opacity var(--transition), visibility var(--transition);
+        max-height: calc(100vh - 56px);
+        overflow-y: auto;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 14px 1rem;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        font-size: 1rem;
+      }
+
+      .nav-links .btn-download {
+        justify-content: center;
+        min-height: 48px;
+        margin-top: 0.5rem;
+      }
+
+      .nav-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 2.5rem 1.25rem;
+      }
+
+      .hero .badge {
+        font-size: 0.7rem;
+      }
+
+      .hero h1 {
+        font-size: 1.65rem;
+      }
+
+      .hero .tagline {
+        font-size: 0.9rem;
+      }
+
+      .hero .contact {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .hero .contact .sep {
+        display: none;
+      }
+
+      main {
+        padding: 1.75rem 1rem;
+      }
+
+      .section-title::before {
+        height: 1.2em;
+      }
+
+      .summary-card {
+        padding: 1.25rem;
+      }
+
+      .timeline {
+        padding-left: 1.35rem;
+      }
+
+      .job {
+        padding: 1.25rem;
+      }
+
+      .job::before {
+        left: -1.485rem;
+        width: 12px;
+        height: 12px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid li {
+        padding: 0.75rem 1rem;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Print */
+    @media print {
+      .scroll-progress,
+      .nav-header,
+      .nav-toggle,
+      .btn-download {
+        display: none !important;
+      }
+
+      body {
+        padding-top: 0;
+      }
+
+      .hero {
+        background: var(--color-bg-subtle);
+      }
+
+      .hero::before {
+        display: none;
+      }
+
+      .section {
+        opacity: 1;
+        transform: none;
+      }
+
+      .summary-card,
+      .job,
+      .education-item,
+      .cert-content,
+      .skills-grid li {
+        box-shadow: none;
+        border: 1px solid rgba(0,0,0,0.08);
+      }
+
+      .job:hover,
+      .education-item:hover {
+        transform: none;
+      }
+
+      .section-title::before {
+        background: var(--color-primary);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="nav-header" id="navHeader">
+    <span class="nav-brand">Jaina Jain</span>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li>
+          <a class="btn-download" href="Jaina Jain - Chartered Accountant Resume.pdf" download="Jaina_Jain_Chartered_Accountant_Resume.pdf">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download PDF
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Jaina Jain</h1>
+      <p class="badge">Chartered Accountant</p>
+      <p class="tagline">Financial Reporting · IndAS · RBI Compliance · BFSI</p>
+      <p class="contact">
+        <a href="tel:+919619980197">+919619980197</a>
+        <span class="sep">|</span>
+        <a href="mailto:jainajain555@gmail.com">jainajain555@gmail.com</a>
+        <span class="sep">|</span>
+        <span>Mumbai, India</span>
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="summary" aria-label="Professional Summary">
+      <h2 class="section-title">Professional Summary</h2>
+      <div class="summary-card">
+      <p>Results-driven Chartered Accountant with over 4.5 years of progressive experience in audit, finance, and regulatory compliance within the BFSI sector. Proven expertise in financial reporting, Indian Accounting Standards (IndAS) implementation, and RBI regulatory compliance for NBFCs. Demonstrated track record of leading complex statutory audits, managing multi-stakeholder engagements, and delivering high-quality financial insights to senior management. Skilled in navigating intricate accounting frameworks, conducting comprehensive financial statement reviews, and implementing robust internal controls. Adept at translating technical accounting concepts into actionable recommendations while ensuring strict adherence to regulatory requirements. Strong team leader with experience in mentoring professionals and managing end-to-end audit and advisory engagements from planning through execution.</p>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-label="Work Experience">
+      <h2 class="section-title">Work Experience</h2>
+      <div class="timeline">
+        <article class="job">
+          <h3>Finance Team Member at Jio Financial Services Ltd</h3>
+          <p class="date">October 2025 - Present</p>
+          <p>Reports to Group Financial Controller (GFC) and Chief Financial Officer (CFO).</p>
+          <ul>
+            <li>Lead the comprehensive review of quarterly and annual financial statements for a Non-Banking Financial Company (NBFC), ensuring accuracy, completeness, and compliance with Indian Accounting Standards (IndAS) and regulatory requirements.</li>
+            <li>Prepare and submit regulatory returns to the Reserve Bank of India (RBI) including ALM returns, prudential norms reporting, NPA reporting, and capital adequacy statements, ensuring strict adherence to RBI master directions and timely compliance.</li>
+            <li>Coordinate with Statutory Auditors and Internal Auditors throughout audit cycles, facilitating information requests, resolving queries, and ensuring seamless audit execution while maintaining strong professional relationships.</li>
+            <li>Conduct in-depth analysis and implementation of Indian Accounting Standards (IndAS) for complex financial transactions and business arrangements.</li>
+            <li>Review complex financial transactions and accounting treatments, ensuring appropriate classification, measurement, and disclosure in accordance with applicable accounting frameworks and regulatory guidelines.</li>
+            <li>Manage month-end and quarter-end close processes, including reconciliation of key accounts, variance analysis, and preparation of management reports highlighting financial performance and key metrics.</li>
+            <li>Liaise with external stakeholders including regulatory authorities and auditors to address compliance queries, provide clarifications, and maintain transparent communication channels.</li>
+            <li>Develop and maintain comprehensive documentation of accounting policies, Standard Operating Procedures (SOPs), and internal controls to ensure consistency in financial reporting and strengthen governance frameworks.</li>
+            <li>Collaborate with cross-functional teams including Treasury, Risk Management, and Operations to ensure accurate reflection of business activities in financial statements and regulatory reports.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <h3>Deputy Manager at Deloitte Haskins &amp; Sells LLP, Partner Firm of Deloitte (Finance and Accounting Advisory)</h3>
+          <p class="date">February 2025 - September 2025</p>
+          <ul>
+            <li>Led comprehensive reviews of financial statements for multiple BFSI sector clients including NBFCs, ensuring compliance with Indian Accounting Standards (IndAS), IGAAP, and applicable regulatory frameworks.</li>
+            <li>Prepared and reviewed regulatory returns submitted to the Reserve Bank of India (RBI) including quarterly prudential returns, Annual Financial Inspection (AFI) returns, and other regulatory compliance reports for NBFC clients.</li>
+            <li>Performed detailed reconciliations of general ledgers to financial statements, investigating and resolving discrepancies, and ensuring accuracy of reported financial information across all key line items.</li>
+            <li>Reviewed internal financial controls and Standard Operating Procedures (SOPs) established by clients, identifying control gaps and recommending enhancements to strengthen financial reporting processes.</li>
+            <li>Prepared comprehensive Management Information System (MIS) reports and dashboards for senior management, highlighting key financial metrics, trends, and areas requiring management attention.</li>
+            <li>Mentored and supervised junior team members on client engagements, providing technical guidance, reviewing work papers, and ensuring quality deliverables in line with firm standards and client expectations.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <h3>Deputy Manager at Deloitte Haskins &amp; Sells LLP, Partner Firm of Deloitte (Statutory Audit)</h3>
+          <p class="date">December 2021 - January 2025</p>
+          <ul>
+            <li>Managed and handled critical areas of listed Banks and NBFCs including Loans and Advances, NPA identification process and provisioning, ECL model-based provisioning, and Impairment of Financial Instruments.</li>
+            <li>Led statutory audit of a leading life insurance company identifying key exceptions in areas of Investment along with managing a team of four professionals.</li>
+            <li>Led end-to-end statutory audit and tax audit of Cost-Plus entity.</li>
+            <li>Worked on the financial information section in DRHP/RHP of Equity issue brought in by the Bank.</li>
+            <li>Assisted in use of data analytics tools in critical areas including NPA, Income recognition/reversal, and Advances to maximize the level of assurance for audit.</li>
+            <li>In-depth examination of Internal Finance Controls and review of Standard Operating Procedures (SOP) established by clients along with ensuring adequacy of key controls.</li>
+            <li>Verification of loan files including Sanction Letters, Disbursement Memos, Credit-related documents, KYC documents, Repayment schedules, and Legal documents.</li>
+            <li>Drafted comprehensive presentations for the audit committee, summarizing key audit findings, risk assessments, and recommendations.</li>
+            <li>Preparation and finalization of deliverables including Review Reports, Audit Reports, Audit Committee presentations, analytical review documents, and financial statement reviews.</li>
+            <li>Executed mapping of general ledgers and reconciliation schedules to ensure accurate recording and disclosure of transactions in the financial statements.</li>
+            <li>Performed variance analysis including ratio analysis for timely identification of potential irregularities as part of quarterly limited review of a listed company.</li>
+            <li>Comprehensive documentation of audit procedures and findings under IGAAP, Indian Accounting Standards (IndAS), and Standards on Auditing (SAs) as defined by testing objectives and risk assessment strategies.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <h3>Executive - Statutory Audit at BSR &amp; Co LLP (KPMG)</h3>
+          <p class="date">May 2021 - December 2021</p>
+          <ul>
+            <li>Conducted statutory audits for financial services firms, including private investment funds.</li>
+            <li>Managed all phases of audit engagements, including planning, fieldwork, and team supervision.</li>
+            <li>Interacted with key client management to gather information and resolve audit-related concerns.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <h3>Article Assistant at DMKH &amp; Co.</h3>
+          <p class="date">February 2017 - February 2020</p>
+          <ul>
+            <li>Prepared and filed Income Tax and GST returns, ensuring compliance with applicable tax laws.</li>
+            <li>Planned and executed statutory audits and tax audits for listed and private companies as per relevant financial reporting frameworks and regulations.</li>
+            <li>Conducted Limited Reviews (LR) for listed and private companies under SEBI Listing Obligations and Disclosure Requirements.</li>
+            <li>Led audits across diverse portfolios, including Steel, Pharmaceutical, and Banking industries.</li>
+            <li>Drafted Audit Reports, Significant Accounting Policies, and Notes to Accounts in accordance with financial reporting frameworks.</li>
+            <li>Assisted in the preparation of financial statements for individuals and proprietors.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-label="Education">
+      <h2 class="section-title">Education</h2>
+      <article class="education-item">
+        <h3>Bachelor of Commerce</h3>
+        <p class="date">Mumbai University, Mumbai</p>
+      </article>
+      <article class="education-item">
+        <h3>12th (HSC - 88.48%)</h3>
+        <p class="date">Thakur College of Science and Commerce, Mumbai</p>
+      </article>
+    </section>
+
+    <section class="section" id="certifications" aria-label="Certifications">
+      <h2 class="section-title">Certifications</h2>
+      <div class="cert-content">
+        <p><strong>Chartered Accountant (CA)</strong> | The Institute of Chartered Accountants of India (ICAI), Mumbai</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-label="Core Competencies">
+      <h2 class="section-title">Core Competencies</h2>
+      <ul class="skills-grid">
+        <li>Leadership and team collaboration</li>
+        <li>Auditing and business analysis</li>
+        <li>Financial statement analysis and Financial Reporting</li>
+        <li>Regulatory reporting and RBI Compliance</li>
+        <li>Indian Accounting Standards (IndAS) and IGAAP</li>
+        <li>Data interpretation and analysis</li>
+        <li>Communication and client management</li>
+        <li>Problem solving and project management</li>
+        <li>Adaptability and quick decision-making</li>
+        <li>Statutory Audit and Internal Audit</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function() {
+      var scrollProgress = document.getElementById('scrollProgress');
+      var navHeader = document.getElementById('navHeader');
+      var navLinks = document.getElementById('navLinks');
+      var navToggle = document.getElementById('navToggle');
+      var sections = document.querySelectorAll('.section');
+
+      function updateScrollProgress() {
+        var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+        scrollProgress.style.width = scrolled + '%';
+      }
+
+      function updateNavShadow() {
+        if (window.scrollY > 10) {
+          navHeader.classList.add('scrolled');
+        } else {
+          navHeader.classList.remove('scrolled');
+        }
+      }
+
+      function setActiveNav() {
+        var scrollY = window.scrollY;
+        var headerOffset = 100;
+        var current = '';
+        sections.forEach(function(section) {
+          var top = section.offsetTop - headerOffset;
+          var height = section.offsetHeight;
+          if (scrollY >= top && scrollY < top + height) {
+            current = section.getAttribute('id');
+          }
+        });
+        navLinks.querySelectorAll('a:not(.btn-download)').forEach(function(link) {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      var observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      sections.forEach(function(section) { observer.observe(section); });
+
+      function openMobileMenu() {
+        navLinks.classList.toggle('open');
+        var isOpen = navLinks.classList.contains('open');
+        navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      }
+
+      navToggle.addEventListener('click', openMobileMenu);
+
+      navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 768) {
+            navLinks.classList.remove('open');
+          }
+        });
+      });
+
+      window.addEventListener('scroll', function() {
+        updateScrollProgress();
+        updateNavShadow();
+        setActiveNav();
+      });
+
+      updateScrollProgress();
+      updateNavShadow();
+      setActiveNav();
+    })();
+  </script>
+</body>
+</html>
